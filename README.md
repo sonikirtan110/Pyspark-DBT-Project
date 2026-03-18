@@ -11,7 +11,7 @@ This project demonstrates a modern **medallion architecture** with three data la
 - **Silver**: Cleaned and transformed data
 - **Gold**: Business-ready analytics layer
 
-![Architecture Diagram](images/architecture.png)
+![Architecture Diagram](Images/architecture.png)
 
 ---
 
@@ -87,11 +87,39 @@ pyspark-dbt-project/
    - Create `~/.dbt/profiles.yml` with your database connection
    - Update `dbt_project.yml` with your project settings
 
+### Setup Walkthrough (With Images)
+
+Use the following sequence to set up and verify the full environment.
+
+1. **Connect Git repository**
+
+![Git Connection](Images/Git_Conn.png)
+
+2. **Create and verify storage volume**
+
+![Volume Setup](Images/Volume.png)
+
+3. **Create and validate schema**
+
+![Schema Setup](Images/Schema.png)
+
+4. **Register and review data catalog**
+
+![Catalog Setup](Images/Catalog.png)
+
+5. **Connect dbt Cloud to workspace**
+
+![dbt Cloud Connection](Images/DBT_Cloud_Conn.png)
+
+6. **Create and validate dbt project**
+
+![dbt Project Setup](Images/DBT_Project.png)
+
 ---
 
 ## 📊 Data Pipeline Flow
 
-![Data Pipeline Flow](images/pipeline-flow.png)
+![End-to-End Architecture and Flow](Images/architecture.png)
 
 ---
 
