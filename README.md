@@ -11,44 +11,7 @@ This project demonstrates a modern **medallion architecture** with three data la
 - **Silver**: Cleaned and transformed data
 - **Gold**: Business-ready analytics layer
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│         PYSPARK-DBT-PROJECT ARCHITECTURE                    │
-└─────────────────────────────────────────────────────────────┘
-
-                    ┌──────────────────┐
-                    │  Data Sources    │
-                    │  (CSV, JSON...)  │
-                    └────────┬─────────┘
-                             │
-                    ┌────────▼─────────┐
-                    │  BRONZE LAYER    │
-                    │  (Raw Ingestion) │
-                    │                  │
-                    │ PySpark Scripts: │
-                    │ bronze_ingestion │
-                    └────────┬─────────┘
-                             │
-                    ┌────────▼─────────┐
-                    │  SILVER LAYER    │
-                    │  (Transformed)   │
-                    │                  │
-                    │ dbt Models:      │
-                    │ - Cleaned data   │
-                    │ - Aggregations   │
-                    │ - Joins          │
-                    └────────┬─────────┘
-                             │
-                    ┌────────▼─────────┐
-                    │  GOLD LAYER      │
-                    │  (Analytics)     │
-                    │                  │
-                    │ dbt Models:      │
-                    │ - KPIs           │
-                    │ - Dashboards     │
-                    │ - Reports        │
-                    └──────────────────┘
-```
+![Architecture Diagram](images/architecture.png)
 
 ---
 
@@ -128,33 +91,7 @@ pyspark-dbt-project/
 
 ## 📊 Data Pipeline Flow
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│                    DATA PIPELINE FLOW                        │
-└──────────────────────────────────────────────────────────────┘
-
-1. INGESTION PHASE
-   ├─ Read raw data from sources
-   ├─ PySpark: bronze_ingestion.py
-   └─ Load → Bronze Layer (Data Lake)
-
-2. TRANSFORMATION PHASE
-   ├─ dbt run (execute models)
-   ├─ Silver: Clean, validate, aggregate
-   ├─ Gold: Business logic, KPIs
-   └─ Output → Analytics Tables
-
-3. TESTING PHASE
-   ├─ dbt test
-   ├─ Data quality checks
-   ├─ Integrity validations
-   └─ Report results
-
-4. DEPLOYMENT PHASE
-   ├─ dbt docs generate
-   ├─ CI/CD pipeline
-   └─ Production activation
-```
+![Data Pipeline Flow](images/pipeline-flow.png)
 
 ---
 
