@@ -1,0 +1,4 @@
+packages:
+  # Add your dbt packages here
+  # Example: dbt-labs/dbt_utils
+  # See https://hub.getdbt.com/ for available packages
